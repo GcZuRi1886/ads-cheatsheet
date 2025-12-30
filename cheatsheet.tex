@@ -67,5 +67,85 @@
   \setlength{\multicolsep}{1pt}
   \setlength{\columnsep}{2pt}
 
+\section*{O-Notation}
+Die O-Notation beschreibt das asymptotische Verhalten von Funktionen.\\
+\begin{itemize}
+  \item $f(n) = O(g(n))$ bedeutet, dass $f(n)$ im schlimmsten Fall durch $g(n)$ nach oben beschränkt ist.
+  \item $f(n) = \Omega(g(n))$ bedeutet, dass $f(n)$ im besten Fall durch $g(n)$ nach unten beschränkt ist.
+  \item $f(n) = \Theta(g(n))$ bedeutet, dass $f(n)$ sowohl durch $g(n)$ nach oben als auch nach unten beschränkt ist.
+\end{itemize}
+
+\section*{Sortieralgorithmen}
+\subsection*{Bubble Sort}
+\begin{itemize}
+  \item Vergleichsbasierter Sortieralgorithmus.
+  \item Zeitkomplexität: $O(n^2)$ im Durchschnitt und im schlimmsten Fall.
+  \item Stabiler Algorithmus.
+\end{itemize}
+\subsection*{Merge Sort}
+\begin{itemize}
+  \item Teilt die Liste rekursiv in zwei Hälften, sortiert diese und fügt sie zusammen.
+  \item Zeitkomplexität: $O(n \log n)$ im Durchschnitt und im schlimmsten Fall.
+  \item Stabiler Algorithmus.
+\end{itemize}
+\subsection*{Quick Sort}
+\begin{itemize}
+  \item Wählt ein Pivot-Element und partitioniert die Liste in Elemente kleiner und größer als das Pivot.
+  \item Zeitkomplexität: $O(n \log n)$ im Durchschnitt, $O(n^2)$ im schlimmsten Fall.
+  \item Nicht stabiler Algorithmus.
+\end{itemize}
+\subsection*{Heap Sort}
+\begin{itemize}
+  \item Baut einen Heap aus der Liste und extrahiert das größte Element wiederholt.
+  \item Zeitkomplexität: $O(n \log n)$ im Durchschnitt und im schlimmsten Fall.
+  \item Nicht stabiler Algorithmus.
+\end{itemize}
+\subsection*{Insertion Sort}
+\begin{itemize}
+  \item Baut die sortierte Liste schrittweise auf, indem es jedes Element an die richtige Position einfügt.
+  \item Zeitkomplexität: $O(n^2)$ im Durchschnitt und im schlimmsten Fall, $O(n)$ im besten Fall.
+  \item Stabiler Algorithmus.
+\end{itemize}
+
+\section*{Datenstrukturen}
+\subsection*{Array}
+\begin{itemize}
+  \item Kontinuierlicher Speicherbereich.
+  \item Zugriff auf Elemente in $O(1)$ Zeit.
+  \item Einfügen und Löschen in $O(n)$ Zeit.
+\end{itemize}
+\subsection*{Verkettete Liste}
+\begin{itemize}
+  \item Besteht aus Knoten, die aufeinander verweisen.
+  \item Zugriff auf Elemente in $O(n)$ Zeit.
+  \item Einfügen und Löschen in $O(1)$ Zeit, wenn der Knoten bekannt ist.
+\end{itemize}
+\subsection*{Stack}
+\begin{itemize}
+  \item LIFO (Last In, First Out) Prinzip.
+  \item Push und Pop Operationen in $O(1)$ Zeit.
+\end{itemize}
+\subsection*{Queue}
+\begin{itemize}
+  \item FIFO (First In, First Out) Prinzip.
+  \item Enqueue und Dequeue Operationen in $O(1)$ Zeit.
+\end{itemize}
+\subsection*{Hash-Tabelle}
+\begin{itemize}
+  \item Schlüssel-Wert-Paare speichern.
+  \item Durchschnittliche Zeitkomplexität für Einfügen, Löschen und Suchen: $O(1)$.
+  \item Im schlimmsten Fall $O(n)$ bei vielen Kollisionen.
+\end{itemize}
+\subsection*{Binärer Suchbaum}
+\begin{itemize}
+  \item Jeder Knoten hat höchstens zwei Kinder.
+  \item Durchschnittliche Zeitkomplexität für Einfügen, Löschen und Suchen: $O(\log n)$.
+  \item Im schlimmsten Fall $O(n)$ bei unbalancierten Bäumen.
+\end{itemize}
+\subsection*{Iterator}
+\begin{itemize}
+  \item Abstraktion zum Durchlaufen von Datenstrukturen.
+  \item Unterstützt Operationen wie \texttt{next()} und \texttt{hasNext()}.
+\end{itemize}
 \end{multicols*}
 \end{document}
