@@ -13,6 +13,7 @@
 \usepackage{makecell}
 \usepackage{graphicx}
 \usepackage{pdfpages}
+\usepackage{tikz}
 
 % Kompakte Darstellung
 \setlength{\parindent}{0pt}
@@ -146,6 +147,183 @@ Die O-Notation beschreibt das asymptotische Verhalten von Funktionen.\\
 \begin{itemize}
   \item Abstraktion zum Durchlaufen von Datenstrukturen.
   \item Unterstützt Operationen wie \texttt{next()} und \texttt{hasNext()}.
+\end{itemize}
+
+\section*{Bäume}
+\subsection*{Binärbaum}
+\begin{itemize}
+  \item Jeder Knoten hat höchstens zwei Kinder.
+  \item Höhe des Baumes beeinflusst die Effizienz von Operationen.
+\end{itemize}
+\subsection*{AVL-Baum}
+\begin{itemize}
+  \item Selbstbalancierender binärer Suchbaum.
+  \item Balanciert durch Rotationen nach Einfüge- und Löschoperationen.
+  \item Höhe bleibt logarithmisch in Bezug auf die Anzahl der Knoten.
+\end{itemize}
+\subsection*{B-Baum}
+\begin{itemize}
+  \item Selbstbalancierender Suchbaum, der für Datenbanken und Dateisysteme verwendet wird.
+  \item Jeder Knoten kann mehr als zwei Kinder haben.
+
+\end{itemize}
+\subsection*{Heap}
+\begin{itemize}
+  \item Vollständiger Binärbaum, der die Heap-Eigenschaft erfüllt.
+  \item Max-Heap: Elternknoten sind größer als ihre Kinder.
+  \item Min-Heap: Elternknoten sind kleiner als ihre Kinder.
+\end{itemize}
+
+\subsection*{Traversierung}
+\begin{center}
+\begin{tikzpicture}[
+  level distance=1.5cm,
+  every node/.style={circle,draw,minimum size=8mm},
+  level 1/.style={sibling distance=4cm},
+  level 2/.style={sibling distance=2cm}
+]
+\node {A}
+  child { node {B}
+    child { node {D} }
+    child { node {E} }
+  }
+  child { node {C}
+    child[missing] {}
+    child { node {F} }
+  };
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Preorder (Root--Left--Right):}
+  \[
+  A,\; B,\; D,\; E,\; C,\; F
+  \]
+
+  \item \textbf{Postorder (Left--Right--Root):}
+  \[
+  D,\; E,\; B,\; F,\; C,\; A
+  \]
+
+  \item \textbf{Level-order (Breadth-first):}
+  \[
+  A,\; B,\; C,\; D,\; E,\; F
+  \]
+  \item \textbf{Inorder (Left--Root--Right):}
+  \[
+  D,\; B,\; E,\; A,\; C,\; F
+  \]
+\end{itemize}
+
+\section*{Graphen}
+\subsection*{Darstellung}
+\begin{itemize}
+  \item Adjazenzmatrix: 2D-Array zur Darstellung von Kanten.
+    \begin{itemize}
+      \item Vorteil: Schneller Zugriff auf Kanten.
+      \item Nachteil: Speicherintensiv für dünn besetzte Graphen.
+    \end{itemize}
+  \item Adjazenzliste: Liste von Listen zur Darstellung von Kanten.
+    \begin{itemize}
+      \item Vorteil: Speicher effizienter für dünn besetzte Graphen.
+      \item Nachteil: Langsamerer Zugriff auf Kanten.
+    \end{itemize}
+\end{itemize}
+\subsection*{Durchlaufalgorithmen}
+\begin{itemize}
+  \item Tiefensuche (DFS): Rekursiver oder stackbasierter Algorithmus.
+    \begin{itemize}
+      \item Vorteil: Geringerer Speicherverbrauch bei tiefen Graphen.
+      \item Nachteil: Kann in tiefen Graphen zu Stacküberläufen führen.
+      \item Postorder, Preorder und Inorder Traversierung sind spezielle Formen der DFS.
+    \end{itemize}
+  \item Breitensuche (BFS): Warteschlangenbasierter Algorithmus.
+    \begin{itemize}
+      \item Vorteil: Findet den kürzesten Pfad in ungewichteten Graphen.
+      \item Nachteil: Höherer Speicherverbrauch bei breiten Graphen.
+    \end{itemize}
+\end{itemize}
+\subsection*{Kürzeste Pfade}
+\begin{itemize}
+  \item Dijkstra-Algorithmus: Findet den kürzesten Pfad in Graphen mit nicht-negativen Kantengewichten.
+    \begin{itemize}
+      \item Wurde geschlagen durch neuen Algorithmus mit $O(m  \log^{2/3} n)$ Laufzeit. (Mischung mit Bellman-Ford)
+    \end{itemize}
+  \item Bellman-Ford-Algorithmus: Findet den kürzesten Pfad in Graphen mit negativen Kantengewichten.
+\end{itemize}
+\subsection*{Grapheigenschaften}
+\begin{itemize}
+  \item Gerichtete vs.\ ungerichtete Graphen.
+    \begin{itemize}
+      \item Gerichtete Graphen haben Kanten mit Richtung.
+    \end{itemize}
+  \item Gewichtete vs.\ ungewichtete Graphen.
+    \begin{itemize}
+      \item Gewichtete Graphen haben Kanten mit zugewiesenen Werten (Gewichten).
+    \end{itemize}
+  \item Zyklische vs.\ azyklische Graphen.
+    \begin{itemize}
+      \item Zyklische Graphen enthalten mindestens einen Zyklus.
+    \end{itemize}
+\end{itemize}
+
+\section*{Hashing}
+\subsection*{Hash-Funktion}
+\begin{itemize}
+  \item Wandelt Eingabedaten in einen festen Wert (Hash-Wert) um.
+  \item Gute Hash-Funktionen minimieren Kollisionen.
+\end{itemize}
+\subsection*{Kollisionen}
+\begin{itemize}
+  \item Treten auf, wenn zwei Eingaben denselben Hash-Wert erzeugen.
+  \item Methoden zur Behandlung von Kollisionen:
+    \begin{itemize}
+      \item Verkettung: Verwenden von Listen an jedem Index.
+      \item Open Adressing: Suchen nach dem nächsten freien Slot.
+         \begin{itemize}
+           \item Linear Probing
+           \item Quadratic Probing
+           \item Doppeltes Hashing
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section*{Indexierung}
+\subsection*{Map Reduce}
+\begin{itemize}
+  \item Programmiermodell für die Verarbeitung großer Datenmengen.
+  \item Besteht aus zwei Hauptfunktionen: Map und Reduce.
+\end{itemize}
+
+\section*{Fuzzy Search}
+\begin{itemize}
+  \item Sucht nach Begriffen, die ähnlich zu einem Suchbegriff sind.
+\end{itemize}
+\subsection*{Levenshtein-Distanz}
+\begin{itemize}
+  \item Misst die minimale Anzahl von Operationen (Einfügen, Löschen, Ersetzen), um ein Wort in ein anderes zu verwandeln.
+\end{itemize}
+
+\subsection*{Trigramme}
+\begin{itemize}
+  \item Zerlegt Wörter in Dreiergruppen von aufeinanderfolgenden Zeichen.
+  \item Ermöglicht schnelle Ähnlichkeitssuche durch Vergleich von Trigramm-Mengen.
+\end{itemize}
+
+\section*{Speicherverwaltung}
+\subsection*{Garbage Collection}
+\begin{itemize}
+  \item Automatische Speicherbereinigung in Programmiersprachen.
+  \item Identifiziert und entfernt nicht mehr benötigte Objekte.
+\end{itemize}
+\subsection*{Referenzzählung}
+\begin{itemize}
+  \item Verfolgt die Anzahl der Referenzen auf ein Objekt.
+  \item Löscht das Objekt, wenn die Referenzanzahl null erreicht.
+\end{itemize}
+\subsection*{Mark-and-Sweep}
+\begin{itemize}
+  \item Markiert erreichbare Objekte und räumt nicht markierte Objekte auf.
 \end{itemize}
 \end{multicols*}
 \end{document}
